@@ -4,10 +4,9 @@
 @push('head')
 <style>
     main { padding-top: 0; }
-    .home-hero { background: var(--cloth); color: var(--cloth-ink); margin-inline: calc(50% - 50vw); padding: 40px max(16px, 4vw) 0; }
-    .home-hero .in { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; }
-    @media (max-width: 900px) { .home-hero .in { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
-    .home-hero .txt { padding-bottom: 44px; }
+    /* Fons stiepjas pa visu ekrānu, bet saturs paliek tajā pašā kolonnā, kur navigācija */
+    .home-hero { color: var(--cloth-ink); padding-top: 40px; border-image: conic-gradient(var(--cloth) 0 0) fill 0 / / 0 100vw; }
+    .home-hero .txt { padding: 12px 0 36px; max-width: 720px; }
     .home-hero h1 { font-size: clamp(36px, 5.5vw, 62px); margin-bottom: 14px; }
     .home-hero h1 em { font-style: normal; color: var(--gold); }
     .home-hero p { font-size: 18px; opacity: .88; margin: 0 0 24px; max-width: 46ch; }
@@ -17,12 +16,15 @@
     .home-hero .search button:hover { background: #f0c66c; }
     .home-hero .links { margin-top: 14px; font-size: 15px; }
     .home-hero .links a { color: var(--cloth-ink); }
-    .home-hero .shelf { border-bottom-color: #2e0910; height: 230px; }
-    .home-hero .spine.out { color: var(--cloth-ink) !important; }
+    /* cqw = lapas platums bez ritjoslas (100vw to ieskaita un plaukts izlīda ārpus ekrāna) */
+    body { container-type: inline-size; }
+    .home-hero .bookshelf { margin-inline: calc(50% - 50cqw); }
+    .home-hero .plank { border-radius: 0; }
+    .home-hero .plank::after { display: none; }
     /* Sarkanā galvene pāriet sarkanajā virsrakstā, tāpēc aktīvā cilne nav balta */
     nav.tabs a.on { background: rgb(255 255 255 / .14); color: var(--cloth-ink); }
 
-    .home-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: -1px 0 48px; padding-top: 28px; }
+    .home-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0 0 48px; padding-top: 32px; }
     @media (max-width: 700px) { .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .home-stats .stat b { font-size: 38px; }
 
@@ -62,7 +64,7 @@
 
 @section('content')
 <section class="home-hero">
-    <div class="in">
+    <div>
         <div class="txt">
             <h1>Grāmatas visai <em>pilsētai</em></h1>
             <p>Pārbaudi, vai grāmata ir pieejama, un uzzini, kurā filiālē to var paņemt. {{ $kopa['filiales'] }} filiāles, viens katalogs.</p>
@@ -72,8 +74,8 @@
             </form>
             <p class="links"><a href="{{ route('katalogs') }}">Pārlūkot visu katalogu →</a></p>
         </div>
-        @include('partials.plaukts', ['eksemplari' => $plaukts])
     </div>
+    @include('partials.plaukts', ['eksemplari' => $plaukts])
 </section>
 
 <div class="home-stats">

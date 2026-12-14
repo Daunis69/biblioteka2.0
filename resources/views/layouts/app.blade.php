@@ -63,7 +63,8 @@
         .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 28px; align-items: start; }
         @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
         .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
-        .card + .card { margin-top: 20px; }
+        /* Atstarpe tikai kartītēm, kas stāv viena zem otras; režģī tā nobīdītu visas, izņemot pirmo */
+        :not(.grid, .books, .new-books, .branches, .steps) > .card + .card { margin-top: 20px; }
         aside.card { position: sticky; top: 16px; }
         @media (max-width: 900px) { aside.card { position: static; } }
 
@@ -117,15 +118,43 @@
         .stat.hot b { color: var(--warn); }
 
         /* Plaukts no grāmatu muguriņām */
-        .shelf { display: flex; align-items: flex-end; border-bottom: 12px solid #3a0c14; border-radius: 0 0 4px 4px; overflow: hidden; height: 190px;
-                 -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
-                         mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
-        .shelf-track { display: flex; align-items: flex-end; gap: 4px; padding-right: 4px; width: max-content; flex: none;
-                       animation: plaukts-ripo 60s linear infinite; will-change: transform; }
+        .bookshelf { position: relative; }
+        /* 3D: skatāmies uz plauktu nedaudz no augšas, tāpēc redzami grāmatu augšgali un sāni */
+        .shelf { display: flex; align-items: flex-end; overflow: hidden; height: 214px; padding-top: 12px;
+                 perspective: 900px; perspective-origin: 50% -60%; }
+        .shelf-track { display: flex; align-items: flex-end; gap: 7px; padding-right: 7px; width: max-content; flex: none;
+                       transform-style: preserve-3d; animation: plaukts-ripo 60s linear infinite; will-change: transform; }
         .shelf:hover .shelf-track { animation-play-state: paused; }
         @keyframes plaukts-ripo { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-        .spine { flex: none; width: 34px; border-radius: 3px 3px 0 0; color: #fff; writing-mode: vertical-rl; transform: rotate(180deg); padding: 10px 0; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; justify-content: flex-start; box-shadow: inset -5px 0 0 rgb(0 0 0 / .18), inset 3px 0 0 rgb(255 255 255 / .12); }
-        .spine.out { background: transparent !important; color: var(--muted) !important; border: 2px dashed currentColor; border-bottom: 0; box-shadow: none; opacity: .55; }
+        /* Plaukta dēlis zem grāmatām */
+        .plank { position: relative; height: 16px; border-radius: 3px;
+                 background: linear-gradient(180deg, #a8714a 0 3px, #87563a 3px 60%, #6b4129);
+                 box-shadow: 0 10px 22px -6px rgb(0 0 0 / .55); }
+        .plank::after { content: ""; position: absolute; inset: 100% 10px auto; height: 7px; background: #4e2e1d; border-radius: 0 0 3px 3px; }
+        /* Grāmatas muguriņa: apjoms, rotājuma līnijas abos galos un nosaukums */
+        .spine { --c: var(--c0); --d: 58px; flex: none; position: relative; transform-style: preserve-3d; background-color: var(--c);
+                 display: flex; align-items: center; justify-content: center; padding: 26px 0; transition: transform .25s;
+                 background-image:
+                    linear-gradient(90deg, rgb(0 0 0 / .28), rgb(255 255 255 / .14) 22%, rgb(255 255 255 / 0) 45%, rgb(0 0 0 / .12) 80%, rgb(0 0 0 / .32)),
+                    linear-gradient(180deg, transparent 12px, color-mix(in srgb, currentColor 45%, transparent) 12px 14px, transparent 14px 17px, color-mix(in srgb, currentColor 45%, transparent) 17px 18px, transparent 18px calc(100% - 18px), color-mix(in srgb, currentColor 45%, transparent) calc(100% - 18px) calc(100% - 17px), transparent calc(100% - 17px) calc(100% - 14px), color-mix(in srgb, currentColor 45%, transparent) calc(100% - 14px) calc(100% - 12px), transparent calc(100% - 12px));
+                 box-shadow: 0 -1px 0 rgb(255 255 255 / .12) inset; }
+        .spine b { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+                   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 100%; }
+        /* Augšgals: vāki abās malās, lapas pa vidu; tas ir atlocīts uz aizmuguri */
+        .spine .top { position: absolute; left: 0; bottom: 100%; width: 100%; height: var(--d); transform-origin: bottom; transform: rotateX(90deg);
+                      background:
+                        repeating-linear-gradient(90deg, transparent 0 2px, rgb(120 90 60 / .16) 2px 3px),
+                        linear-gradient(90deg, var(--c) 0 3px, transparent 3px calc(100% - 3px), var(--c) calc(100% - 3px)),
+                        linear-gradient(180deg, #e9dcc2, #f6eedc);
+                      box-shadow: inset 0 -3px 0 var(--c); }
+        /* Sāni: grāmatas vāks, ēnā */
+        .spine .side { position: absolute; top: 0; width: var(--d); height: 100%; background: var(--c);
+                       background-image: linear-gradient(90deg, rgb(0 0 0 / .38), rgb(0 0 0 / .55)); }
+        .spine .side.r { left: 100%; transform-origin: left; transform: rotateY(90deg); }
+        .spine .side.l { right: 100%; transform-origin: right; transform: rotateY(-90deg); }
+        /* Izsniegtās grāmatas: izbalējušas (bez opacity, lai saglabātos 3D) */
+        .spine.out { --c: color-mix(in srgb, var(--c0) 30%, #6d5a5c); color: rgb(255 255 255 / .55) !important; }
+        .shelf-track:hover .spine:hover { transform: translateY(-10px); }
 
         footer.site { border-top: 1px solid var(--line); padding-block: 22px; color: var(--muted); font-size: 14px; }
         footer.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }

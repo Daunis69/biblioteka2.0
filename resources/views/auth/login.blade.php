@@ -3,15 +3,15 @@
 
 @push('head')
 <style>
-    .login { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); max-width: 1000px; margin: 8px auto 0; }
+    .login { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
     @media (max-width: 800px) { .login { grid-template-columns: minmax(0, 1fr); } .login .art { display: none; } }
     .art { background: var(--cloth); color: var(--cloth-ink); padding: 40px 36px 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
     .art h1 { color: var(--cloth-ink); }
     .art p { opacity: .85; margin: 0; max-width: 40ch; }
     .art ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
     .art li::before { content: "—  "; color: var(--gold); }
-    .art .shelf { margin-inline: -36px; padding-inline: 36px; border-bottom-color: #3a0c14; }
-    .art .spine.out { color: var(--cloth-ink) !important; }
+    .art .bookshelf { margin-inline: -36px; }
+    .art .plank { border-radius: 0; }
     .art h1 { margin-bottom: 18px; }
     .form { background: var(--card); padding: 40px 36px; }
     .form h2 { font-size: 26px; }
