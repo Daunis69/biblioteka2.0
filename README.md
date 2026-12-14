@@ -23,6 +23,7 @@ Programma veidota ar **Laravel** (PHP). Pēc noklusējuma tā izmanto **SQLite**
 
 | Sadaļa | Kas tur notiek | Kas var piekļūt |
 |---|---|---|
+| **Sākums** | Meklēšana, jaunākās grāmatas, filiāles un to adreses, kā arī īsa instrukcija lasītājiem. Pieteikušies darbinieki redz arī dienas kopsavilkumu. | Ikviens |
 | **Katalogs** | Grāmatu meklēšana pēc nosaukuma vai autora. Redzams, cik eksemplāru ir pieejami un kurā filiālē tie atrodas. | Ikviens |
 | **Izsniegšana** | Grāmatas izsniegšana lasītājam un pieņemšana atpakaļ. Izsniegumi, kas ilgāki par 30 dienām, tiek iezīmēti sarkanā krāsā. | Darbinieki |
 | **Lasītāji** | Lasītāju saraksts, meklēšana un jauna lasītāja pievienošana. | Darbinieki |
@@ -140,7 +141,7 @@ Lai programmu apturētu, terminālī nospied `Ctrl + C`.
 
 ## Pirmā pieteikšanās
 
-Katalogs ir redzams visiem. Lai izsniegtu grāmatas un rediģētu datus, jāpiesakās: augšējā labajā stūrī spied **Darbinieku ieeja**.
+Sākumlapa un katalogs ir redzami visiem. Lai izsniegtu grāmatas un rediģētu datus, jāpiesakās: augšējā labajā stūrī spied **Darbinieku ieeja**.
 
 **Testa administrators**, ko izveido `AdminSeeder`:
 

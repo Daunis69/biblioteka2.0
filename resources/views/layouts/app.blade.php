@@ -123,7 +123,8 @@
         .shelf-track { display: flex; align-items: flex-end; gap: 4px; padding-right: 4px; width: max-content; flex: none;
                        animation: plaukts-ripo 60s linear infinite; will-change: transform; }
         .shelf:hover .shelf-track { animation-play-state: paused; }
-        @keyframes plaukts-ripo { from { transform: translateX(-50%); } to { transform: translateX(0); } }        .spine { flex: none; width: 34px; border-radius: 3px 3px 0 0; color: #fff; writing-mode: vertical-rl; transform: rotate(180deg); padding: 10px 0; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; justify-content: flex-start; box-shadow: inset -5px 0 0 rgb(0 0 0 / .18), inset 3px 0 0 rgb(255 255 255 / .12); }
+        @keyframes plaukts-ripo { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+        .spine { flex: none; width: 34px; border-radius: 3px 3px 0 0; color: #fff; writing-mode: vertical-rl; transform: rotate(180deg); padding: 10px 0; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; justify-content: flex-start; box-shadow: inset -5px 0 0 rgb(0 0 0 / .18), inset 3px 0 0 rgb(255 255 255 / .12); }
         .spine.out { background: transparent !important; color: var(--muted) !important; border: 2px dashed currentColor; border-bottom: 0; box-shadow: none; opacity: .55; }
 
         footer.site { border-top: 1px solid var(--line); padding-block: 22px; color: var(--muted); font-size: 14px; }
@@ -150,7 +151,7 @@
 <header class="site">
     <div class="wrap">
         <div class="top">
-            <a class="brand" href="{{ route('katalogs') }}">
+            <a class="brand" href="{{ route('sakums') }}">
                 <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4f111b"/><rect x="7" y="7" width="5" height="18" rx="1" fill="#fff3f1"/><rect x="13.5" y="9" width="5" height="16" rx="1" fill="#e6b450"/><rect x="20" y="8" width="5" height="17" rx="1" transform="rotate(8 22 16)" fill="#8db2ff"/></svg>
                 <span><b>Bibliotēka 2.0</b><span>Pilsētas bibliotēkas reģistrs</span></span>
             </a>
@@ -179,6 +180,7 @@
             </div>
         </div>
         <nav class="tabs" aria-label="Sadaļas">
+            <a href="{{ route('sakums') }}" @class(['on' => request()->routeIs('sakums')])>Sākums</a>
             <a href="{{ route('katalogs') }}" @class(['on' => request()->routeIs('katalogs')])>Katalogs</a>
             @auth
                 @foreach (['izsniegumi' => 'Izsniegšana', 'lasitaji' => 'Lasītāji', 'eksemplari' => 'Eksemplāri un filiāles', 'vesture' => 'Vēsture un pārbaude'] as $r => $nos)

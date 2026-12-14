@@ -46,7 +46,7 @@
             <label class="check" style="margin-top:16px"><input type="checkbox" name="atcereties" value="1"> Atcerēties mani</label>
             <button class="wide">Ienākt</button>
         </form>
-        <p class="small" style="margin:20px 0 0"><a href="{{ route('katalogs') }}">← Atpakaļ uz katalogu</a></p>
+        <p class="small" style="margin:20px 0 0"><a href="{{ route('sakums') }}">← Atpakaļ uz sākumlapu</a></p>
     </div>
 </div>
 @endsection

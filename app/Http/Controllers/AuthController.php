@@ -54,6 +54,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('katalogs')->with('ok', 'Tu esi izgājis no sistēmas.');
+        return redirect()->route('sakums')->with('ok', 'Tu esi izgājis no sistēmas.');
     }
 }

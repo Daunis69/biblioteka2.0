@@ -4,8 +4,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BibliotekaController as B;
 use Illuminate\Support\Facades\Route;
 
-// Publiski: katalogu var pārlūkot ikviens (arī lasītāji)
-Route::get('/', [B::class, 'katalogs'])->name('katalogs');
+// Publiski: sākumlapu un katalogu var apskatīt ikviens (arī lasītāji)
+Route::get('/', [B::class, 'sakums'])->name('sakums');
+Route::get('/katalogs', [B::class, 'katalogs'])->name('katalogs');
 
 // Pieteikšanās
 Route::middleware('guest')->group(function () {

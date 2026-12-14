@@ -4,7 +4,7 @@ Laravel programma bibliotēkas lasītāju, grāmatu eksemplāru un izsniegumu uz
 
 ## Pieteikšanās (administrators)
 
-- **Katalogs** ir publisks: to var pārlūkot ikviens, bet viesi neredz, kurš lasītājs grāmatu paņēmis.
+- **Sākumlapa un katalogs** ir publiski: to var pārlūkot ikviens, bet viesi neredz, kurš lasītājs grāmatu paņēmis.
 - **Pārējās sadaļas** un visas izmaiņas ir pieejamas tikai pēc pieteikšanās (`/ienakt`).
 - Pēc 5 neveiksmīgiem mēģinājumiem minūtē pieteikšanās uz laiku tiek bloķēta.
 
@@ -28,7 +28,8 @@ php artisan biblioteka:admin vards@epasts.lv "Vārds Uzvārds"
 
 | Lapa | Ko dara |
 |---|---|
-| Katalogs (`/`) | Meklē grāmatas pēc nosaukuma vai autora, rāda katra eksemplāra filiāli un statusu, pievieno jaunu grāmatu ar eksemplāriem |
+| Sākums (`/`) | Meklēšana, jaunākās grāmatas, filiāles ar pieejamo eksemplāru skaitu; darbiniekam arī dienas kopsavilkums |
+| Katalogs (`/katalogs`) | Meklē grāmatas pēc nosaukuma vai autora, rāda katra eksemplāra filiāli un statusu, pievieno jaunu grāmatu ar eksemplāriem |
 | Izsniegšana (`/izsniegumi`) | Izsniedz pieejamu eksemplāru lasītājam, atgriež grāmatu, iezīmē izsniegumus, kas ilgāki par 30 dienām |
 | Lasītāji (`/lasitaji`) | Lasītāju meklēšana un pievienošana |
 | Eksemplāri un filiāles (`/eksemplari`) | Pārvieto eksemplāru uz citu filiāli, pievieno filiāli |

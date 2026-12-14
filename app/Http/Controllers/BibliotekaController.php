@@ -28,6 +28,44 @@ class BibliotekaController extends Controller
         return back();
     }
 
+    // ---------- Sākumlapa ----------
+
+    public function sakums()
+    {
+        $kopa = [
+            'gramatas' => Gramata::count(),
+            'eksemplari' => Eksemplars::count(),
+            'pieejami' => Eksemplars::doesntHave('aktivaisIzsniegums')->count(),
+            'filiales' => Filiale::count(),
+        ];
+
+        // Jaunākās grāmatas katalogā
+        $jaunakas = Gramata::with('eksemplari.aktivaisIzsniegums')->orderByDesc('id')->limit(4)->get();
+
+        // Filiāles ar eksemplāru skaitu un to, cik šobrīd ir plauktā
+        $filiales = Filiale::orderBy('id')
+            ->withCount([
+                'eksemplari',
+                'eksemplari as pieejami_count' => fn ($q) => $q->doesntHave('aktivaisIzsniegums'),
+            ])->get();
+
+        // Darbiniekam: šodienas darba kopsavilkums
+        $darbs = null;
+        if (auth()->check()) {
+            $aktivie = Izsniegums::whereNull('atgriezts');
+            $darbs = [
+                'izsniegti' => (clone $aktivie)->count(),
+                'kavetie' => (clone $aktivie)->where('izsniegts', '<', today()->subDays(30)->toDateString())->count(),
+                'sodien' => Izsniegums::where('izsniegts', today()->toDateString())->count(),
+                'lasitaji' => Lasitajs::count(),
+            ];
+        }
+
+        $plaukts = Eksemplars::with(['gramata', 'aktivaisIzsniegums'])->orderBy('id')->limit(300)->get();
+
+        return view('sakums', compact('kopa', 'jaunakas', 'filiales', 'darbs', 'plaukts'));
+    }
+
     // ---------- Katalogs ----------
 
     public function katalogs(Request $request)
@@ -49,10 +87,7 @@ class BibliotekaController extends Controller
             'filiales' => Filiale::count(),
         ];
 
-        // Plaukts galvenē: visi eksemplāri kā grāmatu muguriņas (karuselis)
-        $plaukts = Eksemplars::with(['gramata', 'aktivaisIzsniegums'])->orderBy('id')->limit(300)->get();
-
-        return view('katalogs', compact('gramatas', 'q', 'kopa', 'plaukts'));
+        return view('katalogs', compact('gramatas', 'q', 'kopa'));
     }
 
     public function gramataSaglabat(Request $request)
