@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Filiale;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Filiāļu saraksts un darba filiāle katrai lapai (galvenē)
+        View::composer(['layouts.app', 'katalogs', 'eksemplari'], function ($view) {
+            static $filiales;
+            $view->with('visasFiliales', $filiales ??= Filiale::orderBy('id')->get())
+                ->with('darbaFiliale', session('filiale_id'));
+        });
     }
 }
